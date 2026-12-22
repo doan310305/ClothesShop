@@ -361,3 +361,11 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local application records
+ClothesShop/App_Data/users.txt
+ClothesShop/App_Data/orders.txt
+ClothesShop/App_Data/orderdetails.txt
+ClothesShop/App_Data/wishlist.txt
+ClothesShop/App_Data/*.log
+ClothesShop/images/banner1_files/
+

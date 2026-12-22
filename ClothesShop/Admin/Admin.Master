@@ -1,0 +1,42 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="ClothesShop.Admin.AdminMaster" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quản trị - LetDoIt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" runat="server" />
+    <style>
+        .admin-layout { display: flex; min-height: 100vh; }
+        .admin-side { width: 220px; border-right: 1px solid #E5E5E5; padding: 24px 16px; background: #fff; }
+        .admin-side .logo { display: block; margin-bottom: 24px; }
+        .admin-side a.item { display: block; padding: 10px 12px; margin-bottom: 4px; border-radius: 8px; }
+        .admin-side a.item:hover { background: #F5F5F5; }
+        .admin-main { flex: 1; padding: 24px; background: #FAFAFA; min-width: 0; }
+        @media (max-width: 768px) {
+            .admin-layout { flex-direction: column; }
+            .admin-side { width: 100%; border-right: 0; border-bottom: 1px solid #E5E5E5; }
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="admin-layout">
+            <aside class="admin-side">
+                <a class="logo" href="<%= ResolveUrl("~/Admin/Dashboard.aspx") %>">LetDoIt Admin</a>
+                <a class="item" href="<%= ResolveUrl("~/Admin/Dashboard.aspx") %>">Dashboard</a>
+                <a class="item" href="<%= ResolveUrl("~/Admin/Products.aspx") %>">Sản phẩm</a>
+                <a class="item" href="<%= ResolveUrl("~/Admin/Orders.aspx") %>">Đơn hàng</a>
+                <a class="item" href="<%= ResolveUrl("~/Default.aspx") %>">Xem cửa hàng</a>
+                <a class="item" href="<%= ResolveUrl("~/Pages/Logout.aspx") %>">Đăng xuất</a>
+            </aside>
+            <main class="admin-main">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+            </main>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,69 +1,78 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="ClothesShop.SiteMaster" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="ClothesShop.SiteMaster" %>
 
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="vi">
 <head runat="server">
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%: Page.Title %> - My ASP.NET Application</title>
-
-    <asp:PlaceHolder runat="server">
-        <%: Scripts.Render("~/bundles/modernizr") %>
-    </asp:PlaceHolder>
-
-    <webopt:bundlereference runat="server" path="~/Content/css" />
-    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LetDoIt - Thời trang nam nữ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
-    <form runat="server">
-        <asp:ScriptManager runat="server">
-            <Scripts>
-                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
-                <%--Framework Scripts--%>
-                <asp:ScriptReference Name="MsAjaxBundle" />
-                <asp:ScriptReference Name="jquery" />
-                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
-                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
-                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
-                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
-                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
-                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
-                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
-                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
-                <asp:ScriptReference Name="WebFormsBundle" />
-                <%--Site Scripts--%>
-            </Scripts>
-        </asp:ScriptManager>
+    <form id="form1" runat="server">
+        <header class="site-header">
+            <div class="container header-inner">
+                <a class="logo" href="<%= ResolveUrl("~/Default.aspx") %>">LetDoIt</a>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" runat="server" href="~/">Application name</a>
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About">About</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact">Contact</a></li>
-                    </ul>
+                <nav class="main-nav" id="mainNav">
+                    <a href="<%= ResolveUrl("~/Pages/Products.aspx?cat=1") %>">Nam</a>
+                    <a href="<%= ResolveUrl("~/Pages/Products.aspx?cat=2") %>">Nữ</a>
+                    <a href="<%= ResolveUrl("~/Pages/Products.aspx?cat=3") %>">Phụ kiện</a>
+                    <a class="sale" href="<%= ResolveUrl("~/Pages/Products.aspx?cat=4") %>">Sale</a>
+                </nav>
+
+                <div class="header-actions">
+                    <asp:Literal ID="litAuth" runat="server"></asp:Literal>
+                    <a class="cart-link" href="<%= ResolveUrl("~/Pages/Cart.aspx") %>" aria-label="Giỏ hàng">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg>
+                        <asp:Literal ID="litCart" runat="server"></asp:Literal>
+                    </a>
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu">&#9776;</button>
                 </div>
             </div>
-        </nav>
-        <div class="container body-content">
-            <asp:ContentPlaceHolder ID="MainContent" runat="server">
-            </asp:ContentPlaceHolder>
-            <hr />
-            <footer>
-                <p>&copy; <%: DateTime.Now.Year %> - My ASP.NET Application</p>
-            </footer>
-        </div>
+        </header>
+
+        <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div>
+                        <div class="logo">LetDoIt</div>
+                        <p>Thời trang nam nữ tối giản, chất liệu tốt, giá hợp lý.</p>
+                    </div>
+                    <div>
+                        <h4>Cửa hàng</h4>
+                        <a href="<%= ResolveUrl("~/Pages/Products.aspx?cat=1") %>">Nam</a>
+                        <a href="<%= ResolveUrl("~/Pages/Products.aspx?cat=2") %>">Nữ</a>
+                        <a href="<%= ResolveUrl("~/Pages/Products.aspx?cat=3") %>">Phụ kiện</a>
+                        <a href="<%= ResolveUrl("~/Pages/Products.aspx?cat=4") %>">Sale</a>
+                    </div>
+                    <div>
+                         <h4>Hỗ trợ</h4>
+                                               <a href="<%= ResolveUrl("~/Pages/Support.aspx?p=doi-tra") %>">Chính sách đổi trả</a>
+                        <a href="<%= ResolveUrl("~/Pages/Support.aspx?p=chon-size") %>">Hướng dẫn chọn size</a>
+                        <a href="<%= ResolveUrl("~/Pages/Support.aspx?p=van-chuyen") %>">Vận chuyển</a>
+                    </div>
+                    <div>
+                        <h4>Liên hệ</h4>
+                        <p>support@brand.vn</p>
+                        <p>1900 0000</p>
+                        <p>Hà Nội, Việt Nam</p>
+                    </div>
+                </div>
+                
+            </div>
+        </footer>
     </form>
-    <asp:PlaceHolder runat="server">
-        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
-    </asp:PlaceHolder>
+
+    <script>
+        // Bật/tắt menu trên mobile
+        document.getElementById("menuToggle").addEventListener("click", function () {
+            document.getElementById("mainNav").classList.toggle("open");
+        });
+    </script>
 </body>
 </html>

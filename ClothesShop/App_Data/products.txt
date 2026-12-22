@@ -1,0 +1,17 @@
+1|Áo thun basic nam|1|199000|50|S,M,L,XL|Đen,Trắng|ao-thun-nam.jpg|selling|Áo thun cotton thoáng mát, form regular.|2026-12-21
+2|Áo sơ mi trắng nam|1|349000|30|S,M,L,XL|Trắng,Xanh|ao-so-mi-trang-nam.jpg|selling|Sơ mi dáng slim fit, dễ phối đồ.|2026-12-21
+3|Quần jeans nam|1|449000|25|29,30,31,32|Xanh đậm|quan-jeans-nam.jpg|selling|Jeans co giãn nhẹ, mặc thoải mái.|2026-12-21
+4|Váy midi nữ|2|399000|20|S,M,L|Đen,Be|vay-midi-nu.jpg|selling|Váy midi tối giản, chất liệu mềm.|2026-12-21
+5|Áo kiểu nữ|2|279000|35|S,M,L|Trắng,Hồng|ao-kieu-nu.jpg|selling|Áo kiểu nhẹ nhàng, hợp đi làm.|2026-12-21
+6|Mũ lưỡi trai|3|129000|59|S,M,L,XL|Đen,Be|mu-luoi-trai.jpg|selling|Mũ lưỡi trai thêu logo nhỏ.|2026-12-21
+7|Áo Nam Custom|5|599000|9|S,M,L,XL|đen|2b0f5533afd7451d8a67af25319b2aa1.png|selling|áo đậm chất Việt!|2026-12-22
+8|Áo dài tay phong cách|5|799000|0|S,M,L,XL|rêu|19471fb2d9714967a2975447d05bcea8.png|selling||2026-12-22
+9|Áo dài tay kaki|1|390000|15|S,M,L,XL|Rêu|575664a222c744d9908bf17b3ed3efda.png|selling||2026-12-22
+10|Áo sơ mi sọc|1|299000|11|S,M,L,XL|Trắng|3ae0ac10b3e541b197dc8ecd8125d7a5.png|selling||2026-12-22
+11|Quần kaki nam|1|399000|5|S,M,L,XL|Bee|98212435720743ffb024ee9d707be711.png|selling||2026-12-22
+12|Quần túi hộp|4|250000|10|S,M,L,XL|Xanh Than|46e4661a29244a4fbea3b049ac648bea.png|selling||2026-12-22|390000
+13|Quần nỉ sport|4|129000|60|S,M,L,XL|đen|bd2b4463298b4d38a76acc06b62def6f.png|selling||2026-12-22
+14|Váy lụa|2|299000|60|S,M,L,XL|Trắng|f30fa14c2ec14858ba5e4cf32b1bf2cf.png|selling||2026-12-22
+15|Quần đùi nữ|2|129000|60|S,M,L,XL|Rêu|abc5635c47264d6fad69364fd8335962.png|stopped||2026-12-22
+16|Áo ăn mày|6|1000000|2|M|Xanh|e00a9bfa4d4a4c8684a17264ac6c0ed5.png,1f8f4d472cb248e8a391b38974add25b.png|selling||2026-12-22|1500000
+17|TEST|7|129000|12|S,M,L,XL|Rêu||selling||2026-12-22|
