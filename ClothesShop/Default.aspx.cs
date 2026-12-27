@@ -54,8 +54,7 @@ namespace ClothesShop
             litBanner.Text = sb.ToString();
         }
 
-        // Danh mục lấy từ Application (dòng: id|tên|hiển thị)
-        // Danh mục lấy từ Application (dòng: id|tên|hiển thị)
+ 
         // Danh mục lấy từ Application (dòng: id|tên|hiển thị). Ảnh ở images/categories/{id}
         private void BuildCategories()
         {

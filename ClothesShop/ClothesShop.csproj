@@ -115,6 +115,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Admin\Categories.aspx" />
     <Content Include="Admin\Dashboard.aspx" />
     <Content Include="Admin\OrderDetail.aspx" />
     <Content Include="Admin\Orders.aspx" />

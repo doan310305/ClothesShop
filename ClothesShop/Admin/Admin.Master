@@ -10,33 +10,103 @@
     <link href="~/Content/site.css" rel="stylesheet" runat="server" />
     <style>
         .admin-layout { display: flex; min-height: 100vh; }
-        .admin-side { width: 220px; border-right: 1px solid #E5E5E5; padding: 24px 16px; background: #fff; }
+        .admin-layout .admin-side {
+            width: 220px; flex: 0 0 220px; padding: 24px 16px;
+            border-right: 1px solid #E5E5E5; background: #fff;
+            position: sticky; top: 0; height: 100vh; overflow-y: auto;
+        }
         .admin-side .logo { display: block; margin-bottom: 24px; }
-        .admin-side a.item { display: block; padding: 10px 12px; margin-bottom: 4px; border-radius: 8px; }
-        .admin-side a.item:hover { background: #F5F5F5; }
-        .admin-main { flex: 1; padding: 24px; background: #FAFAFA; min-width: 0; }
+        .admin-side nav a.item { display: block; padding: 10px 12px; margin-bottom: 4px; border-radius: 8px; }
+        .admin-side nav a.item:hover { background: #F5F5F5; }
+        .admin-side nav a.item[aria-current="page"] { background: #111; color: #fff; }
+        .admin-menu-toggle { display: none; }
+        .admin-layout .admin-main { flex: 1; padding: 24px; background: #FAFAFA; min-width: 0; }
+        .admin-main .box, .admin-main .fld { min-width: 0; }
+        .admin-main .fld input, .admin-main .fld select, .admin-main .fld textarea { max-width: 100%; }
+        .admin-main input[type="file"] { max-width: 100%; }
+        .admin-main .category-form .btn { margin: 0 8px 8px 0; }
+        .admin-main .category-table td:first-child { overflow-wrap: anywhere; }
         @media (max-width: 768px) {
             .admin-layout { flex-direction: column; }
-            .admin-side { width: 100%; border-right: 0; border-bottom: 1px solid #E5E5E5; }
+            .admin-layout .admin-side {
+                position: static; width: 100%; height: auto; flex: none; display: block;
+                padding: 12px 16px; border-right: 0; border-bottom: 1px solid #E5E5E5; overflow: visible;
+            }
+            .admin-side .logo { display: inline-block; margin: 6px 0; vertical-align: middle; }
+            .admin-layout.js-nav .admin-menu-toggle {
+                display: block; float: right; min-height: 40px; padding: 0 12px;
+                border: 1px solid #D5D5D5; border-radius: 8px; background: #fff;
+                color: #111; font: inherit; cursor: pointer;
+            }
+            .admin-side nav { clear: both; padding-top: 8px; }
+            .admin-layout.js-nav .admin-side nav { display: none; }
+            .admin-layout.js-nav .admin-side nav.is-open { display: block; }
+            .admin-layout .admin-main { padding: 16px; }
+            .admin-main .ad-top { align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+            .admin-main .ad-top h1 { font-size: 22px; }
+            .admin-main .box { padding: 16px; }
+            .admin-main .category-table { border: 0; background: transparent; overflow: visible; }
+            .category-table .tbl, .category-table tbody { display: block; width: 100%; }
+            .category-table thead { display: none; }
+            .category-table tr {
+                display: grid; grid-template-columns: minmax(0, 1fr) auto;
+                gap: 8px 12px; padding: 12px; margin-bottom: 10px;
+                border: 1px solid #E5E5E5; border-radius: 10px; background: #fff;
+            }
+            .category-table .tbl td { display: block; padding: 0; border: 0; white-space: normal; }
+            .category-table td:first-child { grid-column: 1 / -1; font-weight: 600; }
+            .category-table td:nth-child(2)::before { content: "Sản phẩm: "; color: #666; }
+            .category-table td:nth-child(3)::before { content: "Trạng thái: "; color: #666; }
+            .category-table td:nth-child(4) { grid-column: 1 / -1; }
+            .category-table td a { display: inline-flex; align-items: center; min-height: 36px; }
+        }
+        @media (max-width: 420px) {
+            .admin-layout .admin-main { padding: 12px; }
+            .category-table tr { grid-template-columns: minmax(0, 1fr); }
+            .admin-main .category-form .btn { min-height: 40px; }
         }
     </style>
     <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
 </head>
 <body>
-    <form id="form1" runat="server">
+    <form id="form1" runat="server" enctype="multipart/form-data">
         <div class="admin-layout">
             <aside class="admin-side">
                 <a class="logo" href="<%= ResolveUrl("~/Admin/Dashboard.aspx") %>">LetDoIt Admin</a>
+                <button type="button" class="admin-menu-toggle" aria-expanded="false" aria-controls="admin-navigation">Menu</button>
+                <nav id="admin-navigation">
                 <a class="item" href="<%= ResolveUrl("~/Admin/Dashboard.aspx") %>">Dashboard</a>
                 <a class="item" href="<%= ResolveUrl("~/Admin/Products.aspx") %>">Sản phẩm</a>
+                <a class="item" href="<%= ResolveUrl("~/Admin/Categories.aspx") %>">Danh mục</a>
                 <a class="item" href="<%= ResolveUrl("~/Admin/Orders.aspx") %>">Đơn hàng</a>
                 <a class="item" href="<%= ResolveUrl("~/Default.aspx") %>">Xem cửa hàng</a>
                 <a class="item" href="<%= ResolveUrl("~/Pages/Logout.aspx") %>">Đăng xuất</a>
+                </nav>
             </aside>
             <main class="admin-main">
                 <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
             </main>
         </div>
     </form>
+    <script>
+        (function () {
+            var layout = document.querySelector('.admin-layout');
+            var button = document.querySelector('.admin-menu-toggle');
+            var nav = document.getElementById('admin-navigation');
+            if (!layout || !button || !nav) return;
+            layout.classList.add('js-nav');
+            button.addEventListener('click', function () {
+                var open = nav.classList.toggle('is-open');
+                button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            var path = window.location.pathname.toLowerCase();
+            Array.prototype.forEach.call(nav.querySelectorAll('a'), function (link) {
+                if (link.pathname.toLowerCase() === path ||
+                    (/\/admin\/productedit\.aspx$/.test(path) && /\/admin\/products\.aspx$/.test(link.pathname.toLowerCase()))) {
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+        }());
+    </script>
 </body>
 </html>

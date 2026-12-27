@@ -90,6 +90,7 @@ namespace ClothesShop.Admin
                 string ext = Path.GetExtension(f.FileName).ToLower();
                 if (ext != ".jpg" && ext != ".jpeg" && ext != ".png") { ShowError("Chỉ nhận ảnh JPG hoặc PNG."); return; }
                 if (f.ContentLength > 2 * 1024 * 1024) { ShowError("Mỗi ảnh tối đa 2MB."); return; }
+                if (!HasImageSignature(f, ext)) { ShowError("Nội dung file không phải ảnh JPG hoặc PNG hợp lệ."); return; }
                 uploads.Add(f);
             }
             // Ảnh của danh mục mới (không bắt buộc): chỉ .jpg/.jpeg/.png, tối đa 2MB
@@ -99,6 +100,7 @@ namespace ClothesShop.Admin
                 string cext = Path.GetExtension(fuCatImage.FileName).ToLower();
                 if (cext != ".jpg" && cext != ".jpeg" && cext != ".png") { ShowError("Ảnh danh mục chỉ nhận JPG hoặc PNG."); return; }
                 if (fuCatImage.PostedFile.ContentLength > 2 * 1024 * 1024) { ShowError("Ảnh danh mục tối đa 2MB."); return; }
+                if (!HasImageSignature(fuCatImage.PostedFile, cext)) { ShowError("Nội dung ảnh danh mục không hợp lệ."); return; }
                 catFile = fuCatImage.PostedFile;
             }
             // ----- Ảnh: giữ ảnh cũ (trừ ảnh bị tick xóa) và thêm ảnh mới -----
@@ -168,6 +170,16 @@ namespace ClothesShop.Admin
             foreach (string old in Directory.GetFiles(folder, catId + ".*")) File.Delete(old);
             f.SaveAs(Path.Combine(folder, catId + Path.GetExtension(f.FileName).ToLower()));
         }
+        private bool HasImageSignature(HttpPostedFile file, string ext)
+        {
+            byte[] header = new byte[8];
+            int count = file.InputStream.Read(header, 0, header.Length);
+            file.InputStream.Position = 0;
+            if (ext == ".png")
+                return count >= 8 && header.SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
+            return count >= 3 && header[0] == 0xff && header[1] == 0xd8 && header[2] == 0xff;
+        }
+
         private void ShowError(string message)
         {
             lblError.Text = HttpUtility.HtmlEncode(message);

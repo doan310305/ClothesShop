@@ -4,4 +4,3 @@
 4|Sale|1
 5|Hàng custom|1
 6|Hàng thiết kế|1
-7|test|1

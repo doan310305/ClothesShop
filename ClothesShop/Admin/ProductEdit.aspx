@@ -2,11 +2,11 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <style>
-        .pe-layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
-        .pe-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .pe-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 30%); gap: 24px; align-items: start; }
+        .pe-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
         .fld select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #E5E5E5; border-radius: 8px; background: #F5F5F5; font-family: inherit; font-size: 14px; }
         .fld .hint { display: block; margin-top: 4px; font-size: 12px; color: #6B6B6B; }
-        .pe-btns { display: flex; gap: 12px; margin-top: 8px; }
+        .pe-btns { display: flex; gap: 12px; margin-top: 16px; }
         .pe-btns .btn { min-width: 120px; }
         .pe-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
         .pe-imgs figure { margin: 0; font-size: 12px; }
@@ -15,8 +15,13 @@
         .pe-imgs label { display: block; margin-top: 4px; color: #D92D20; cursor: pointer; }
         .pe-prev { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
         .pe-prev img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; }
-        @media (max-width: 900px) { .pe-layout { grid-template-columns: 1fr; } }
-        @media (max-width: 560px) { .pe-row { grid-template-columns: 1fr; gap: 0; } }
+        @media (max-width: 1100px) { .pe-layout { grid-template-columns: minmax(0, 1fr); } }
+                @media (max-width: 560px) {
+            .pe-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+            .pe-imgs, .pe-prev { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .pe-btns { flex-wrap: wrap; }
+            .pe-btns .btn { flex: 1 1 120px; }
+        }
     </style>
 
     <div class="ad-top">
@@ -85,22 +90,23 @@
                 <asp:TextBox ID="txtDesc" runat="server" ClientIDMode="Static" TextMode="MultiLine" placeholder="Nhập mô tả sản phẩm"></asp:TextBox>
             </div>
 
-            <div class="pe-btns">
-                <asp:Button ID="btnSave" runat="server" Text="Lưu sản phẩm" CssClass="btn"
-                    OnClientClick="return validateProduct();" OnClick="btnSave_Click" />
-                <a class="btn btn-outline" href="<%= ResolveUrl("~/Admin/Products.aspx") %>">Hủy</a>
-            </div>
+
         </div>
 
         <div class="box">
             <h2 style="margin:0 0 12px;font-size:15px">Ảnh sản phẩm</h2>
             <asp:Literal ID="litCurrent" runat="server"></asp:Literal>
             <asp:FileUpload ID="fuImages" runat="server" ClientIDMode="Static" AllowMultiple="true" accept="image/png,image/jpeg" />
-            <span class="hint" style="display:block;margin-top:6px;font-size:12px;color:#6B6B6B">PNG hoặc JPG, tối đa 2MB mỗi ảnh. Có thể chọn nhiều ảnh.</span>
+            <span class="hint" style="display:block;margin-top:6px;font-size:12px;color:#6B6B6B">PNG hoặc JPG, tối đa 2MB mỗi ảnh. Khi sửa, bạn có thể chọn thêm ảnh và giữ ảnh cũ. Bấm Lưu sản phẩm để cập nhật.</span>
             <span class="err" id="errImg" style="display:block;font-size:12px;color:#D92D20"></span>
             <div class="pe-prev" id="preview"></div>
         </div>
     </div>
+            <div class="pe-btns">
+                <asp:Button ID="btnSave" runat="server" Text="Lưu sản phẩm" CssClass="btn"
+                    OnClientClick="return validateProduct();" OnClick="btnSave_Click" />
+                <a class="btn btn-outline" href="<%= ResolveUrl("~/Admin/Products.aspx") %>">Hủy</a>
+            </div>
 
     <script>
         var MAX_SIZE = 2 * 1024 * 1024;

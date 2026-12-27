@@ -2,7 +2,7 @@
 
 namespace ClothesShop
 {
-    // Một dòng trong giỏ hàng (lưu trong Session["Cart"])
+    //lưu trong Session["Cart"]
     [Serializable]
     public class CartItem
     {

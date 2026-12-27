@@ -11,7 +11,7 @@
 11|Quần kaki nam|1|399000|5|S,M,L,XL|Bee|98212435720743ffb024ee9d707be711.png|selling||2026-12-22
 12|Quần túi hộp|4|250000|10|S,M,L,XL|Xanh Than|46e4661a29244a4fbea3b049ac648bea.png|selling||2026-12-22|390000
 13|Quần nỉ sport|4|129000|60|S,M,L,XL|đen|bd2b4463298b4d38a76acc06b62def6f.png|selling||2026-12-22
-14|Váy lụa|2|299000|60|S,M,L,XL|Trắng|f30fa14c2ec14858ba5e4cf32b1bf2cf.png|selling||2026-12-22
+14|Váy lụa|2|299000|59|S,M,L,XL|Trắng|f30fa14c2ec14858ba5e4cf32b1bf2cf.png|selling||2026-12-22
 15|Quần đùi nữ|2|129000|60|S,M,L,XL|Rêu|abc5635c47264d6fad69364fd8335962.png|stopped||2026-12-22
-16|Áo ăn mày|6|1000000|2|M|Xanh|e00a9bfa4d4a4c8684a17264ac6c0ed5.png,1f8f4d472cb248e8a391b38974add25b.png|selling||2026-12-22|1500000
-17|TEST|7|129000|12|S,M,L,XL|Rêu||selling||2026-12-22|
+16|Áo ăn mày|6|1000000|1|M|Xanh|e00a9bfa4d4a4c8684a17264ac6c0ed5.png,1f8f4d472cb248e8a391b38974add25b.png|selling||2026-12-22|1500000
+17|TEST|5|129000|0|S,M,L,XL|Rêu||selling||2026-12-22|
